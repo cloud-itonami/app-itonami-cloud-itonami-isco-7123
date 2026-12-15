@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7123
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.plasteringsitecoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7123")
+  (:iri-base "https://itonami.cloud/ns/plastering-site-coordination#")
+
+  (class :plastering-site-coordination/PlasteringCrew
+    (:extends [:kotoba/Resource])
+    (:implements [:plastering-site-coordination/DomainGovernedArtifact])
+    (:primary-key :plastering-site-coordination/entityId)
+    (:required [:plastering-site-coordination/entityId :plastering-site-coordination/crewName :plastering-site-coordination/memberCount :plastering-site-coordination/certificationLevel :plastering-site-coordination/activeSince :plastering-site-coordination/isActive])
+    (:invariant "The actor pipeline must follow :intake -> :advise -> :govern -> :decide -> :commit with hard-invariant holds that cannot be bypassed.")
+    (:meaning "governor-gated state-graph coordinator"))
+
+  (class :plastering-site-coordination/JobSite
+    (:extends [:kotoba/Resource])
+    (:implements [:plastering-site-coordination/DomainGovernedArtifact])
+    (:primary-key :plastering-site-coordination/entityId)
+    (:required [:plastering-site-coordination/entityId :plastering-site-coordination/siteAddress :plastering-site-coordination/plasterAreaSquareMeters :plastering-site-coordination/estimatedCompletionDate :plastering-site-coordination/siteStatus :plastering-site-coordination/governorApprovalRequired])
+    (:invariant "Advisory output must be produced before governor evaluation; no decision may skip the advise phase.")
+    (:meaning "advisory node in the actor pipeline"))
+
+  (class :plastering-site-coordination/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:plastering-site-coordination/DomainGovernedArtifact])
+    (:primary-key :plastering-site-coordination/entityId)
+    (:required [:plastering-site-coordination/entityId :plastering-site-coordination/materialType :plastering-site-coordination/quantityKilograms :plastering-site-coordination/orderedAt :plastering-site-coordination/isDelivered :plastering-site-coordination/supplierCode])
+    (:invariant "The governor operates independently of the actor and must enforce hard invariants that override all other pipeline nodes.")
+    (:meaning "independent governance gate"))
+
+  (class :plastering-site-coordination/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:plastering-site-coordination/DomainGovernedArtifact])
+    (:primary-key :plastering-site-coordination/entityId)
+    (:required [:plastering-site-coordination/entityId :plastering-site-coordination/decisionOutcome :plastering-site-coordination/decidedAt :plastering-site-coordination/isHardInvariant :plastering-site-coordination/rationale :plastering-site-coordination/actorNodeId])
+    (:invariant "All crew and task records must reference ISCO-08 7123 (Plasterers) as their occupation classification.")
+    (:meaning "taxonomy anchor for ISCO-08 code 7123"))
+
+  (class :plastering-site-coordination/PlasteringTask
+    (:extends [:kotoba/Resource])
+    (:implements [:plastering-site-coordination/DomainGovernedArtifact])
+    (:primary-key :plastering-site-coordination/entityId)
+    (:required [:plastering-site-coordination/entityId :plastering-site-coordination/taskDescription :plastering-site-coordination/estimatedHours :plastering-site-coordination/startedAt :plastering-site-coordination/isCompleted :plastering-site-coordination/priorityRank])
+    (:invariant "Ledger entries are immutable once written; no mutation or deletion of existing entries is permitted.")
+    (:meaning "append-only integrity record"))
+
+  (class :plastering-site-coordination/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:plastering-site-coordination/DomainGovernedArtifact])
+    (:primary-key :plastering-site-coordination/entityId)
+    (:required [:plastering-site-coordination/entityId :plastering-site-coordination/transitionNode :plastering-site-coordination/recordedAt :plastering-site-coordination/isImmutable :plastering-site-coordination/payloadHash])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An append-only ledger record capturing state transitions in the plasterer actor pipeline."))
+
+  (relation :plastering-site-coordination/crewAssignedToSite
+    (:from :plastering-site-coordination/PlasteringCrew)
+    (:to :plastering-site-coordination/JobSite)
+    (:foreign-key :plastering-site-coordination/entityId))
+
+  (relation :plastering-site-coordination/taskBelongsToSite
+    (:from :plastering-site-coordination/PlasteringTask)
+    (:to :plastering-site-coordination/JobSite)
+    (:foreign-key :plastering-site-coordination/entityId))
+
+  (relation :plastering-site-coordination/supplyOrderedForSite
+    (:from :plastering-site-coordination/SupplyOrder)
+    (:to :plastering-site-coordination/JobSite)
+    (:foreign-key :plastering-site-coordination/entityId))
+
+  (relation :plastering-site-coordination/governorReviewedTask
+    (:from :plastering-site-coordination/GovernorDecision)
+    (:to :plastering-site-coordination/PlasteringTask)
+    (:foreign-key :plastering-site-coordination/entityId))
+
+  (relation :plastering-site-coordination/ledgerRecordsDecision
+    (:from :plastering-site-coordination/AuditLedgerEntry)
+    (:to :plastering-site-coordination/GovernorDecision)
+    (:foreign-key :plastering-site-coordination/entityId))
+
+  (action :plastering-site-coordination/register-plastering-crew
+    (:target :plastering-site-coordination/PlasteringCrew)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new plastering crew record with initial certification and member data."))
+
+  (action :plastering-site-coordination/schedule-plastering-task
+    (:target :plastering-site-coordination/PlasteringTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates and assigns a new plastering task to a job site with priority ranking."))
+
+  (action :plastering-site-coordination/submit-supply-order
+    (:target :plastering-site-coordination/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Places a new material procurement order linked to a job site."))
+
+  (action :plastering-site-coordination/render-governor-decision
+    (:target :plastering-site-coordination/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a governor gate outcome (ok, escalate, hold, reject) for a task or site."))
+
+  (action :plastering-site-coordination/append-audit-ledger-entry
+    (:target :plastering-site-coordination/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable state-transition record to the audit ledger."))
+
+)
