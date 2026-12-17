@@ -1,0 +1,60 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-cloud-itonami-isco-7123
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.isco7123.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7123")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 8)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "CODE_OF_CONDUCT.md")
+    (:md/role :doc)
+    (:md/bytes 693)
+    (:md/sha256 "ffb3074a40c581664cfd3c055275e0617629371e33368899ad369d59bc112598"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "CONTRIBUTING.md")
+    (:md/role :doc)
+    (:md/bytes 997)
+    (:md/sha256 "ca4767933f43bbdfbdbfd05a404d8258cb96333be8fc8901f61c308290e04b47"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "GOVERNANCE.md")
+    (:md/role :doc)
+    (:md/bytes 1445)
+    (:md/sha256 "6dd8da7ea7f279cd9e92177bcd8441839210fe9c9c17f75548d5edf8ec3303d1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 3822)
+    (:md/sha256 "4dafb411b03c3dabe28f8d9cef990e588c1f4000031325c5e2f436ed68eba5aa"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "SECURITY.md")
+    (:md/role :doc)
+    (:md/bytes 1330)
+    (:md/sha256 "489cd6d0dd3400935092c428ad46473b432f6d8f24a72bf14084a93800878d65"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "app/README.md")
+    (:md/role :readme)
+    (:md/bytes 3308)
+    (:md/sha256 "a168d77c8d9299e51bfab76e92f1d51f689094b6a569ff3a36cc877f13cce4e4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/business-model.md")
+    (:md/role :doc)
+    (:md/bytes 1070)
+    (:md/sha256 "4334455e7d6bfef13b946f7b952654bfa05e6887fb31206412ed30f5b9ef71b1"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "docs/operator-guide.md")
+    (:md/role :doc)
+    (:md/bytes 1342)
+    (:md/sha256 "4c3509566030dd5f67206bcf9aa697a1f824454e753a1fb6a6bd58b2e2187bae"))
+
+)

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { JobSite } from './JobSite.js';
+import type { Isco7123ConceptNode } from './Isco7123ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SupplyOrder {
+export namespace Isco7123CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDelivered'
-    | 'materialType'
-    | 'orderedAt'
-    | 'quantityKilograms'
-    | 'supplierCode'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly siteSupplies: JobSite.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco7123ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,15 @@ export namespace SupplyOrder {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace SupplyOrder {
     /**
      *   property status: active
      *
-     *   display name: 'IsDelivered'
+     *   display name: 'MappingRelation'
      */
-    readonly isDelivered: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaterialType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly materialType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly orderedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'QuantityKilograms'
+     *   display name: 'TargetConceptCode'
      */
-    readonly quantityKilograms: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupplierCode'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly supplierCode: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace SupplyOrder {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SupplyOrder, SupplyOrder.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco7123CrosswalkEdge, Isco7123CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SupplyOrder.Props = keyof SupplyOrder.Props,
-  > = $Osdk.Instance<SupplyOrder, OPTIONS, K>;
+    K extends keyof Isco7123CrosswalkEdge.Props = keyof Isco7123CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco7123CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SupplyOrder.Props = keyof SupplyOrder.Props,
+    K extends keyof Isco7123CrosswalkEdge.Props = keyof Isco7123CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SupplyOrder extends $ObjectTypeDefinition {
+export interface Isco7123CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SupplyOrder';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco7123CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SupplyOrder.ObjectSet;
-    props: SupplyOrder.Props;
-    linksType: SupplyOrder.Links;
-    strictProps: SupplyOrder.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SupplyOrder';
-    description: 'A material procurement record for plaster, binders, and finishing supplies.';
-    displayName: 'Supply Order';
+    objectSet: Isco7123CrosswalkEdge.ObjectSet;
+    props: Isco7123CrosswalkEdge.Props;
+    linksType: Isco7123CrosswalkEdge.Links;
+    strictProps: Isco7123CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco7123CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-7123 concepts to external registries.';
+    displayName: 'ISCO-7123 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface SupplyOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      siteSupplies: $ObjectMetadata.Link<JobSite, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco7123ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,15 @@ export interface SupplyOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface SupplyOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDelivered'
+       *   display name: 'MappingRelation'
        */
-      isDelivered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaterialType'
+       *   display name: 'OntologyVerificationState'
        */
-      materialType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      orderedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'QuantityKilograms'
+       *   display name: 'TargetConceptCode'
        */
-      quantityKilograms: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupplierCode'
+       *   display name: 'TargetSchemeCode'
        */
-      supplierCode: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface SupplyOrder extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SupplyOrder';
+    rid: 'ri.Isco7123CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SupplyOrder = {
+export const Isco7123CrosswalkEdge = {
   type: 'object',
-  apiName: 'SupplyOrder',
+  apiName: 'Isco7123CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SupplyOrder',
+    rid: 'ri.Isco7123CrosswalkEdge',
   },
-} satisfies SupplyOrder & { internalDoNotUseMetadata: { rid: string } } as SupplyOrder;
+} satisfies Isco7123CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco7123CrosswalkEdge;
